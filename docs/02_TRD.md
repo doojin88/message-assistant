@@ -37,7 +37,7 @@ graph LR
 
 ## 3. Data Model (LocalStorage)
 
-### Schema: `message-writer-store`
+### Schema: `message-assistant-store`
 ```typescript
 interface Persona {
   id: string;          // UUID

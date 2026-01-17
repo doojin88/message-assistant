@@ -3,7 +3,7 @@
 ## Overview
 Given the MVP requirement for **Personal Single User** usage without a backend database, we utilize **Browser LocalStorage** as the persistent store.
 
-**Key:** `message-writer-store-v1`
+**Key:** `message-assistant-store-v1`
 
 ---
 
@@ -63,7 +63,7 @@ The data is stored as a serialized JSON object string in LocalStorage.
 ```
 
 ## Data Lifecycle
-- **Initialization**: On first load, if `message-writer-store-v1` is empty, populate with **Default 5 Personas**.
+- **Initialization**: On first load, if `message-assistant-store-v1` is empty, populate with **Default 5 Personas**.
 - **Update**: Any change (add/edit/delete) writes immediately to LocalStorage.
 - **Export**: `JSON.stringify` the full state object to a file (`personas_backup.json`).
 - **Import**: Setup logic to merge or overwrite existing state from uploaded JSON.
