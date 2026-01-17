@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>페르소나 관리</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2d474e",
+            "primary-hover": "#3e5c65",
+            "background-light": "#fafaf9",
+            "background-dark": "#17191c",
+            "surface-light": "#ffffff",
+            "surface-dark": "#23262a",
+          },
+          fontFamily: {
+            "display": ["Manrope", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "md": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col overflow-x-hidden text-[#131515] dark:text-gray-100">
+<header class="sticky top-0 z-30 flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e5e7eb] dark:border-[#2d333b] bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md px-10 py-3">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center bg-primary text-white rounded-lg">
+<span class="material-symbols-outlined text-xl">auto_fix_high</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">변환 어시스턴트</h2>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="#">대시보드</a>
+<a class="text-primary dark:text-white text-sm font-bold bg-primary/10 dark:bg-primary/20 px-3 py-1.5 rounded-full transition-colors" href="#">페르소나</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="#">기록</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white text-sm font-medium transition-colors" href="#">설정</a>
+</nav>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-white dark:ring-[#2d333b]" data-alt="사용자 아바타 프로필 사진" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCo0-aeYwlwCOXaP9jOqujpad69TKy7sIA3P_7REhc52ja_w1ABdZ_e6658uWIQxbni-siqDbXtwxg_FHaq76Tv102axT8aTF1gKNapJWFdSfzysDX2HBDJP56eF8noRAEmpctVL38yLEeeYax9TRYt2ycsZxNU2c_cdowAzVLRAMxYxT3q4ortk8PsQnl3PReDte3gTDxfhEb7QhbdnziJ4FH2_CYQsrbehPAB9P4kDJjgOmDgLe0XPbU9uvBGa5CTvxA9Waq9eE5r");'></div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1024px] mx-auto px-6 py-10 lg:px-12 flex flex-col gap-8 relative">
+<div class="flex flex-wrap justify-between items-end gap-4 animate-fade-in-up">
+<div class="flex flex-col gap-2 max-w-2xl">
+<h1 class="text-4xl font-extrabold tracking-tight text-[#131515] dark:text-white">페르소나 라이브러리</h1>
+<p class="text-gray-500 dark:text-gray-400 text-base leading-relaxed">
+          메시지 변환에 사용할 목소리와 스타일을 정의하세요. 브랜드나 개인의 톤에 맞는 맞춤형 페르소나를 만들 수 있습니다.
+        </p>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-[20px] group-hover:rotate-90 transition-transform">add</span>
+<span class="text-sm font-bold">새 페르소나 추가</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pb-2 border-b border-[#e5e7eb] dark:border-[#2d333b]">
+<div class="relative flex-1 max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px]">search</span>
+<input class="w-full bg-transparent border-none pl-9 py-2 text-sm focus:ring-0 placeholder:text-gray-400 text-[#131515] dark:text-white" placeholder="페르소나 검색..." type="text"/>
+</div>
+<div class="flex gap-2 ml-auto">
+<button class="text-xs font-medium px-3 py-1.5 rounded-full bg-primary/10 text-primary dark:bg-primary/30 dark:text-white border border-transparent">전체</button>
+<button class="text-xs font-medium px-3 py-1.5 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5 transition-colors">기본</button>
+<button class="text-xs font-medium px-3 py-1.5 rounded-full text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-white/5 transition-colors">사용자 정의</button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none border border-[#e5e7eb] dark:border-[#2d333b] overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-[#e5e7eb] dark:border-[#2d333b] bg-gray-50/50 dark:bg-white/5 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
+<th class="px-6 py-4 w-[25%]">이름</th>
+<th class="px-6 py-4 w-[50%]">설명/프롬프트</th>
+<th class="px-6 py-4 w-[10%] text-center">유형</th>
+<th class="px-6 py-4 w-[15%] text-right">작업</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e5e7eb] dark:divide-[#2d333b]">
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+<span class="material-symbols-outlined">business_center</span>
+</div>
+<div>
+<div class="text-sm font-bold text-[#131515] dark:text-white">프로페셔널</div>
+<div class="text-xs text-gray-400 mt-0.5">공식적인 어조</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<p class="text-sm text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
+                다음 메시지를 형식적이고 간결하며 정중하게 다시 작성하세요. 가능한 한 전문 용어는 피하되 비즈니스 서신에 적합한 용어를 유지하십시오. 정중한 마무리 인사를 포함하세요.
+              </p>
+</td>
+<td class="px-6 py-4 align-top text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-300 uppercase tracking-wide border border-gray-200 dark:border-white/10">
+                기본
+              </span>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 flex items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 hover:text-primary dark:hover:text-white transition-colors" title="복제 및 편집">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-md cursor-not-allowed opacity-50 text-gray-300 dark:text-gray-700" disabled="" title="기본 페르소나는 삭제할 수 없습니다">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 flex items-center justify-center">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+</div>
+<div>
+<div class="text-sm font-bold text-[#131515] dark:text-white">친근함</div>
+<div class="text-xs text-gray-400 mt-0.5">편안한 어조</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<p class="text-sm text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
+                이 텍스트를 따뜻하고 매력적이며 접근하기 쉽게 변환하세요. 분위기를 가볍게 하기 위해 적절한 이모티콘을 사용해도 좋습니다. 목표는 독자와의 유대감을 형성하는 것입니다.
+              </p>
+</td>
+<td class="px-6 py-4 align-top text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-300 uppercase tracking-wide border border-gray-200 dark:border-white/10">
+                기본
+              </span>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 flex items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 hover:text-primary dark:hover:text-white transition-colors" title="복제 및 편집">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-md cursor-not-allowed opacity-50 text-gray-300 dark:text-gray-700" disabled="" title="기본 페르소나는 삭제할 수 없습니다">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<div class="text-sm font-bold text-[#131515] dark:text-white">기술 선생님</div>
+<div class="text-xs text-gray-400 mt-0.5">교육적</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<p class="text-sm text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
+                당신은 전문 기술 작가입니다. 입력 내용을 간단하고 이해하기 쉬운 개념으로 나누어 설명하세요. 가능한 경우 비유를 사용하세요. 독자가 비전문가 이해관계자라고 가정합니다.
+              </p>
+</td>
+<td class="px-6 py-4 align-top text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary dark:bg-primary/30 dark:text-white uppercase tracking-wide border border-primary/20">
+                사용자 정의
+              </span>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 flex items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 hover:text-primary dark:hover:text-white transition-colors" title="편집">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-md hover:bg-red-50 dark:hover:bg-red-900/20 text-gray-400 hover:text-red-600 transition-colors" title="삭제">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 align-top">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 flex items-center justify-center">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<div class="text-sm font-bold text-[#131515] dark:text-white">그로스 해커</div>
+<div class="text-xs text-gray-400 mt-0.5">마케팅</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 align-top">
+<p class="text-sm text-gray-600 dark:text-gray-300 line-clamp-2 leading-relaxed">
+                이점, 긴급성, 그리고 전환에 집중하세요. 강렬하고 짧은 문장을 사용하세요. 가치 제안을 명확하게 강조하세요. 행동 지향적인 언어를 사용하세요.
+              </p>
+</td>
+<td class="px-6 py-4 align-top text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary dark:bg-primary/30 dark:text-white uppercase tracking-wide border border-primary/20">
+                사용자 정의
+              </span>
+</td>
+<td class="px-6 py-4 align-top text-right">
+<div class="flex items-center justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="size-8 flex items-center justify-center rounded-md hover:bg-gray-100 dark:hover:bg-white/10 text-gray-400 hover:text-primary dark:hover:text-white transition-colors" title="편집">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-md hover:bg-red-50 dark:hover:bg-red-900/20 text-gray-400 hover:text-red-600 transition-colors" title="삭제">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex flex-col items-center pt-8 border-t border-[#e5e7eb] dark:border-[#2d333b] gap-4">
+<h4 class="text-xs font-bold uppercase tracking-widest text-gray-400">데이터 관리</h4>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5">
+<span class="material-symbols-outlined text-[18px]">file_upload</span>
+          JSON 불러오기
+        </button>
+<button class="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+          JSON 내보내기
+        </button>
+</div>
+</div>
+</main>
+<div aria-labelledby="slide-over-title" aria-modal="true" class="fixed inset-0 z-50 overflow-hidden" role="dialog" style="display: none;"> 
+<div class="absolute inset-0 overflow-hidden">
+<div class="absolute inset-0 bg-gray-500/75 dark:bg-black/75 transition-opacity opacity-100 backdrop-blur-sm"></div>
+<div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+<div class="pointer-events-auto relative w-screen max-w-md transform transition-transform translate-x-0">
+<div class="flex h-full flex-col overflow-y-scroll bg-surface-light dark:bg-surface-dark py-6 shadow-2xl">
+<div class="px-6 flex items-center justify-between">
+<h2 class="text-xl font-bold text-[#131515] dark:text-white" id="slide-over-title">새 페르소나</h2>
+<button class="rounded-md text-gray-400 hover:text-gray-500 focus:outline-none" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="relative mt-6 flex-1 px-6">
+<form class="flex flex-col gap-6">
+<div class="space-y-2">
+<label class="block text-sm font-bold text-gray-700 dark:text-gray-200" for="persona-name">
+                    페르소나 이름 <span class="text-red-500">*</span>
+</label>
+<input class="block w-full rounded-md border-0 py-2.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-white/5 dark:ring-white/10 dark:text-white sm:text-sm sm:leading-6" id="persona-name" name="persona-name" placeholder="예: 외교관" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-bold text-gray-700 dark:text-gray-200">아이콘</label>
+<div class="grid grid-cols-6 gap-2">
+<button class="aspect-square flex items-center justify-center rounded-md bg-primary text-white ring-2 ring-primary ring-offset-2 dark:ring-offset-surface-dark" type="button">
+<span class="material-symbols-outlined text-lg">face</span>
+</button>
+<button class="aspect-square flex items-center justify-center rounded-md border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-400" type="button">
+<span class="material-symbols-outlined text-lg">psychology</span>
+</button>
+<button class="aspect-square flex items-center justify-center rounded-md border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-400" type="button">
+<span class="material-symbols-outlined text-lg">work</span>
+</button>
+<button class="aspect-square flex items-center justify-center rounded-md border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-400" type="button">
+<span class="material-symbols-outlined text-lg">palette</span>
+</button>
+<button class="aspect-square flex items-center justify-center rounded-md border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-400" type="button">
+<span class="material-symbols-outlined text-lg">campaign</span>
+</button>
+<button class="aspect-square flex items-center justify-center rounded-md border border-gray-200 dark:border-white/10 text-gray-500 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-400" type="button">
+<span class="material-symbols-outlined text-lg">bolt</span>
+</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-bold text-gray-700 dark:text-gray-200">강조 색상</label>
+<div class="flex gap-3">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="color" type="radio"/>
+<div class="size-6 rounded-full bg-slate-800 ring-2 ring-transparent peer-checked:ring-slate-800 ring-offset-2 dark:ring-offset-surface-dark transition-all"></div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="size-6 rounded-full bg-blue-500 ring-2 ring-transparent peer-checked:ring-blue-500 ring-offset-2 dark:ring-offset-surface-dark transition-all"></div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="size-6 rounded-full bg-green-500 ring-2 ring-transparent peer-checked:ring-green-500 ring-offset-2 dark:ring-offset-surface-dark transition-all"></div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="size-6 rounded-full bg-purple-500 ring-2 ring-transparent peer-checked:ring-purple-500 ring-offset-2 dark:ring-offset-surface-dark transition-all"></div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="size-6 rounded-full bg-rose-500 ring-2 ring-transparent peer-checked:ring-rose-500 ring-offset-2 dark:ring-offset-surface-dark transition-all"></div>
+</label>
+</div>
+</div>
+<div class="space-y-2 flex-1 flex flex-col">
+<div class="flex items-center justify-between">
+<label class="block text-sm font-bold text-gray-700 dark:text-gray-200" for="system-prompt">
+                      시스템 프롬프트 <span class="text-red-500">*</span>
+</label>
+<span class="text-xs text-gray-400">마크다운 지원</span>
+</div>
+<textarea class="block w-full flex-1 rounded-md border-0 py-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary dark:bg-white/5 dark:ring-white/10 dark:text-white sm:text-sm sm:leading-6 resize-none" id="system-prompt" name="system-prompt" placeholder="당신은 전문 카피라이터입니다. 당신의 목표는 메시지를 다음과 같이 변환하는 것입니다..." rows="10"></textarea>
+<p class="text-xs text-gray-500 dark:text-gray-400">
+                    어조, 어휘, 문장 길이 및 형식에 대해 구체적으로 작성하세요.
+                  </p>
+</div>
+</form>
+</div>
+<div class="flex shrink-0 justify-end px-6 pt-6 gap-3 border-t border-gray-100 dark:border-white/5 mt-6">
+<button class="rounded-md bg-white dark:bg-transparent px-3 py-2 text-sm font-semibold text-gray-900 dark:text-gray-300 shadow-sm ring-1 ring-inset ring-gray-300 dark:ring-gray-600 hover:bg-gray-50 dark:hover:bg-white/5" type="button">취소</button>
+<button class="inline-flex justify-center rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" type="submit">페르소나 저장</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</body></html>

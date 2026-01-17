@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>새 페르소나 추가</title>
+<!-- Fonts: Manrope & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#29a38f",
+              "primary-dark": "#208272",
+              "background-light": "#f6f8f7",
+              "background-dark": "#131f1d",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1c2926",
+              "border-light": "#e2e8e7",
+              "border-dark": "#2a3b38",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {
+                "DEFAULT": "0.375rem", 
+                "lg": "0.5rem", 
+                "xl": "0.75rem", 
+                "2xl": "1rem",
+                "3xl": "1.5rem"
+            },
+            boxShadow: {
+                "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+                "glow": "0 0 15px rgba(41, 163, 143, 0.3)"
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for textarea */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+            border: 3px solid transparent;
+            background-clip: content-box;
+        }
+        .dark textarea::-webkit-scrollbar-thumb {
+            background-color: #475569;
+        }
+        
+        /* Smooth fade for interactions */
+        .transition-all-custom {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#121716] dark:text-[#f0f4f3] min-h-screen flex flex-col antialiased selection:bg-primary/20 selection:text-primary">
+<!-- Main Navigation (Minimal) -->
+<nav class="sticky top-0 z-40 w-full border-b border-border-light dark:border-border-dark bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-md">
+<div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+<div class="flex items-center gap-2.5">
+<div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-xl">auto_fix_high</span>
+</div>
+<span class="text-lg font-bold tracking-tight">PersonaCraft</span>
+</div>
+<button class="flex h-8 w-8 items-center justify-center rounded-full text-[#67837f] hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-[1200px] mx-auto p-6 md:py-10 md:px-8">
+<div class="flex flex-col lg:flex-row gap-12 xl:gap-20">
+<!-- LEFT COLUMN: Configuration Form -->
+<div class="flex-1 flex flex-col gap-8 min-w-0">
+<!-- Page Heading -->
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wide">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                        New Persona
+                    </div>
+<h1 class="text-3xl md:text-4xl font-bold tracking-tight text-[#121716] dark:text-white">새 페르소나 만들기</h1>
+<p class="text-[#67837f] dark:text-[#8ba39f] text-lg leading-relaxed max-w-lg">
+                        메시지 톤과 매너를 변환할 새로운 AI 인격을 설정합니다.
+                    </p>
+</div>
+<!-- Form Container -->
+<div class="flex flex-col gap-8">
+<!-- Section 1: Basic Info -->
+<div class="space-y-4">
+<label class="block text-base font-semibold text-[#121716] dark:text-white">
+                            페르소나 이름
+                        </label>
+<div class="relative group">
+<input class="w-full h-14 px-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-lg placeholder-[#67837f]/50 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all-custom shadow-sm group-hover:border-primary/50" placeholder="예: 정중한 비서, 친절한 친구..." type="text" value="친절한 조언자"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-primary pointer-events-none opacity-0 group-focus-within:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-xl">edit</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Visual Identity -->
+<div class="space-y-4">
+<div class="flex justify-between items-baseline">
+<label class="block text-base font-semibold text-[#121716] dark:text-white">
+                                아이콘 및 색상
+                            </label>
+<span class="text-sm text-[#67837f]">미리보기 카드에 적용됩니다</span>
+</div>
+<div class="p-6 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm space-y-6">
+<!-- Icon Selection -->
+<div>
+<span class="text-xs font-bold text-[#67837f] uppercase tracking-wider mb-3 block">아이콘 선택</span>
+<div class="flex flex-wrap gap-3">
+<!-- Robot -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="icon" type="radio"/>
+<div class="w-12 h-12 rounded-xl flex items-center justify-center border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-[#67837f] peer-checked:bg-primary/10 peer-checked:text-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all-custom hover:bg-primary/5">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+</label>
+<!-- Face -->
+<label class="cursor-pointer group relative">
+<input checked="" class="peer sr-only" name="icon" type="radio"/>
+<div class="w-12 h-12 rounded-xl flex items-center justify-center border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-[#67837f] peer-checked:bg-primary/10 peer-checked:text-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all-custom hover:bg-primary/5">
+<span class="material-symbols-outlined">face</span>
+</div>
+</label>
+<!-- Psychology -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="icon" type="radio"/>
+<div class="w-12 h-12 rounded-xl flex items-center justify-center border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-[#67837f] peer-checked:bg-primary/10 peer-checked:text-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all-custom hover:bg-primary/5">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+</label>
+<!-- Sparkles -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="icon" type="radio"/>
+<div class="w-12 h-12 rounded-xl flex items-center justify-center border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-[#67837f] peer-checked:bg-primary/10 peer-checked:text-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all-custom hover:bg-primary/5">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+</label>
+<!-- Rocket -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="icon" type="radio"/>
+<div class="w-12 h-12 rounded-xl flex items-center justify-center border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-[#67837f] peer-checked:bg-primary/10 peer-checked:text-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all-custom hover:bg-primary/5">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+</label>
+<!-- Chat -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="icon" type="radio"/>
+<div class="w-12 h-12 rounded-xl flex items-center justify-center border border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark text-[#67837f] peer-checked:bg-primary/10 peer-checked:text-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary transition-all-custom hover:bg-primary/5">
+<span class="material-symbols-outlined">forum</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Color Selection -->
+<div>
+<span class="text-xs font-bold text-[#67837f] uppercase tracking-wider mb-3 block">브랜드 색상</span>
+<div class="flex flex-wrap gap-4">
+<label class="cursor-pointer relative group">
+<input checked="" class="peer sr-only" name="color" type="radio"/>
+<div class="w-10 h-10 rounded-full bg-[#29a38f] ring-2 ring-offset-2 ring-transparent peer-checked:ring-primary ring-offset-surface-light dark:ring-offset-surface-dark transition-all-custom scale-90 peer-checked:scale-100 hover:scale-105"></div>
+</label>
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="w-10 h-10 rounded-full bg-[#FF5733] ring-2 ring-offset-2 ring-transparent peer-checked:ring-[#FF5733] ring-offset-surface-light dark:ring-offset-surface-dark transition-all-custom scale-90 peer-checked:scale-100 hover:scale-105"></div>
+</label>
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="w-10 h-10 rounded-full bg-[#3357FF] ring-2 ring-offset-2 ring-transparent peer-checked:ring-[#3357FF] ring-offset-surface-light dark:ring-offset-surface-dark transition-all-custom scale-90 peer-checked:scale-100 hover:scale-105"></div>
+</label>
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="w-10 h-10 rounded-full bg-[#F333FF] ring-2 ring-offset-2 ring-transparent peer-checked:ring-[#F333FF] ring-offset-surface-light dark:ring-offset-surface-dark transition-all-custom scale-90 peer-checked:scale-100 hover:scale-105"></div>
+</label>
+<label class="cursor-pointer relative group">
+<input class="peer sr-only" name="color" type="radio"/>
+<div class="w-10 h-10 rounded-full bg-[#FFB833] ring-2 ring-offset-2 ring-transparent peer-checked:ring-[#FFB833] ring-offset-surface-light dark:ring-offset-surface-dark transition-all-custom scale-90 peer-checked:scale-100 hover:scale-105"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: System Prompt -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="block text-base font-semibold text-[#121716] dark:text-white">
+                                시스템 프롬프트
+                            </label>
+<button class="text-xs font-medium text-primary hover:text-primary-dark flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                                AI 자동 생성
+                            </button>
+</div>
+<div class="relative">
+<textarea class="w-full min-h-[240px] p-5 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-base leading-relaxed text-[#121716] dark:text-[#f0f4f3] placeholder-[#67837f]/60 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all-custom resize-none shadow-sm" placeholder="이 페르소나는 사용자의 입력을 어떻게 변환해야 하나요?">당신은 친절하고 공감 능력이 뛰어난 조언자입니다. 
+사용자의 입력이 거칠거나 직설적일 때, 이를 부드럽고 따뜻한 말투로 순화하여 상대방이 위로받는 느낌을 받을 수 있도록 변환하세요. 
+이모지를 적절히 사용하여 친근함을 표현하세요. 답변은 항상 경어체를 사용합니다.</textarea>
+<div class="absolute bottom-4 right-4 text-xs text-[#67837f] bg-background-light dark:bg-background-dark px-2 py-1 rounded-md">
+                                142자
+                            </div>
+</div>
+<div class="flex gap-2 text-xs text-[#67837f] items-start px-1">
+<span class="material-symbols-outlined text-sm pt-0.5">info</span>
+<p>구체적인 예시(Few-shot)를 포함하면 AI가 더 정확하게 의도를 파악합니다.</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="sticky bottom-0 bg-background-light dark:bg-background-dark py-6 mt-4 border-t border-border-light dark:border-border-dark lg:border-none lg:static lg:bg-transparent lg:py-0 lg:mt-8 z-10">
+<div class="flex gap-4">
+<button class="flex-1 h-14 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-[#121716] dark:text-white font-semibold hover:bg-[#f0f4f3] dark:hover:bg-[#253330] transition-colors">
+                                취소
+                            </button>
+<button class="flex-[2] h-14 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold shadow-lg shadow-primary/20 transition-all-custom active:scale-[0.99] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+                                페르소나 저장하기
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Sticky Preview -->
+<div class="hidden lg:block w-[380px] flex-shrink-0">
+<div class="sticky top-24 space-y-6">
+<div class="flex items-center gap-2 px-1">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="text-xs font-bold text-[#67837f] uppercase tracking-widest">Live Preview</span>
+</div>
+<!-- Visual Representation Card -->
+<div class="w-full bg-surface-light dark:bg-surface-dark rounded-3xl border border-border-light dark:border-border-dark shadow-soft overflow-hidden group hover:shadow-glow transition-all duration-500">
+<!-- Header Background -->
+<div class="h-36 relative bg-[#29a38f]/10 overflow-hidden">
+<!-- Abstract Pattern using CSS gradients and SVG -->
+<div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(#29a38f 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="absolute -left-10 bottom-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
+<!-- Floating Icon -->
+<div class="absolute -bottom-8 left-8">
+<div class="w-20 h-20 bg-surface-light dark:bg-surface-dark rounded-2xl flex items-center justify-center shadow-lg border-4 border-surface-light dark:border-surface-dark">
+<div class="w-full h-full rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[40px]">face</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card Body -->
+<div class="pt-10 px-8 pb-8">
+<div class="mb-6">
+<h3 class="text-2xl font-bold text-[#121716] dark:text-white leading-tight">친절한 조언자</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-bold border border-primary/20">Custom</span>
+<span class="text-sm text-[#67837f]">by You</span>
+</div>
+</div>
+<!-- Divider -->
+<div class="h-px w-full bg-border-light dark:bg-border-dark mb-6"></div>
+<!-- Chat Simulation -->
+<div class="space-y-4">
+<p class="text-xs font-bold text-[#67837f] uppercase tracking-wider mb-2">변환 예시</p>
+<!-- Original User Input -->
+<div class="flex gap-3 items-end opacity-60">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-500 text-sm">person</span>
+</div>
+<div class="bg-gray-100 dark:bg-gray-800 p-3 rounded-2xl rounded-bl-none text-xs text-gray-600 dark:text-gray-300">
+                                        야 이거 좀 고쳐봐. 별로야.
+                                    </div>
+</div>
+<!-- Transformation Arrow -->
+<div class="flex justify-center text-[#67837f]/50">
+<span class="material-symbols-outlined text-lg">arrow_downward</span>
+</div>
+<!-- AI Transformation -->
+<div class="flex gap-3 items-end flex-row-reverse">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
+<span class="material-symbols-outlined text-primary text-sm">face</span>
+</div>
+<div class="bg-primary/5 border border-primary/20 p-3.5 rounded-2xl rounded-br-none text-sm text-[#121716] dark:text-white shadow-sm">
+<p class="leading-relaxed">
+<span class="text-primary font-bold mr-1">@친절한 조언자:</span>
+                                            혹시 이 부분이 마음에 들지 않으셨나요? 😅 더 나은 결과물을 위해 수정해야 할 점을 알려주시면 꼼꼼하게 반영해 드릴게요! ✨
+                                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Help -->
+<div class="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-800/30 rounded-xl p-4 flex gap-3">
+<span class="material-symbols-outlined text-blue-500 shrink-0">tips_and_updates</span>
+<div class="text-sm">
+<p class="font-bold text-blue-700 dark:text-blue-300 mb-1">프롬프트 팁</p>
+<p class="text-blue-600 dark:text-blue-400 leading-snug text-xs">
+                                시스템 프롬프트에 "말투", "이모지 사용 여부", "문장 길이" 등을 구체적으로 명시하면 원하는 스타일을 더 쉽게 얻을 수 있습니다.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

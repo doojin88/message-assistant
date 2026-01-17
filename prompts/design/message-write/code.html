@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>메시지 어시스턴트 대시보드</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2d474e",
+              "primary-hover": "#3f636d",
+              "background-light": "#fafaf9",
+              "background-dark": "#17191c",
+              "surface-light": "#ffffff",
+              "surface-dark": "#23262a",
+              "border-light": "#e5e7eb",
+              "border-dark": "#374151",
+              "text-main": "#131515",
+              "text-muted": "#6f797b"
+            },
+            fontFamily: {
+              "display": ["Noto Sans KR", "Manrope", "sans-serif"]
+            },
+            borderRadius: {
+                "DEFAULT": "0.25rem", 
+                "lg": "0.5rem", 
+                "xl": "0.75rem", 
+                "2xl": "1rem",
+                "full": "9999px"
+            },
+            boxShadow: {
+                'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                'glow': '0 0 15px rgba(45, 71, 78, 0.15)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background-color: #d1d5db;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 font-display min-h-screen flex flex-col overflow-x-hidden selection:bg-primary/20 selection:text-primary">
+<header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-surface-dark/90 backdrop-blur-md border-b border-border-light dark:border-border-dark px-4 sm:px-8 py-3 transition-colors duration-300">
+<div class="max-w-6xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3 text-primary dark:text-white group cursor-pointer">
+<div class="size-8 bg-primary text-white rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">auto_fix_high</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">메시지 어시스턴트</h2>
+</div>
+<div class="flex items-center gap-6 sm:gap-8">
+<nav class="hidden sm:flex items-center gap-6">
+<a class="text-text-main dark:text-gray-300 text-sm font-medium hover:text-primary dark:hover:text-white transition-colors" href="#">기록</a>
+<a class="text-text-main dark:text-gray-300 text-sm font-medium hover:text-primary dark:hover:text-white transition-colors" href="#">설정</a>
+</nav>
+<button class="hidden sm:flex items-center justify-center gap-2 rounded-lg h-9 px-4 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-text-main dark:text-white text-sm font-semibold transition-all">
+<span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+<span class="truncate">페르소나 관리</span>
+</button>
+<button class="sm:hidden text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center w-full px-4 sm:px-6 py-8 sm:py-12">
+<div class="w-full max-w-[960px] flex flex-col gap-8 animate-fade-in">
+<div class="flex flex-col gap-2 pb-2">
+<h1 class="text-3xl sm:text-4xl font-extrabold text-text-main dark:text-white tracking-tight leading-tight">
+                    메시지 초안 작성
+                </h1>
+<p class="text-text-muted dark:text-gray-400 text-base sm:text-lg max-w-2xl">
+                    자유롭게 생각을 적은 후, 페르소나를 선택하여 톤앤매너를 즉시 다듬어보세요.
+                </p>
+</div>
+<div class="group relative bg-surface-light dark:bg-surface-dark rounded-xl shadow-soft dark:shadow-none border border-border-light dark:border-border-dark overflow-hidden transition-all duration-300 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary">
+<div class="absolute top-4 left-4 z-10 flex items-center gap-2 pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 text-sm">edit_note</span>
+<span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">원본 메시지</span>
+</div>
+<textarea class="form-textarea w-full min-h-[180px] pt-12 pb-4 px-4 sm:px-6 resize-y bg-transparent border-none text-text-main dark:text-gray-100 placeholder:text-gray-400 focus:ring-0 text-base sm:text-lg leading-relaxed" placeholder="변환할 내용을 입력하세요 (예: 내일 회의 늦는다고 말해줘)"></textarea>
+<div class="absolute bottom-3 right-4 text-xs text-gray-400 font-medium">0 / 2000</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<label class="text-sm font-bold text-text-main dark:text-gray-200 uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">style</span>
+                        페르소나 선택
+                    </label>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+<button class="relative flex flex-col gap-3 p-4 rounded-xl border-2 border-primary bg-primary/5 dark:bg-primary/20 cursor-pointer transition-all duration-200 hover:shadow-md text-left group">
+<div class="absolute top-3 right-3 text-primary opacity-100">
+<span class="material-symbols-outlined icon-filled text-xl">check_circle</span>
+</div>
+<div class="size-10 rounded-lg bg-white dark:bg-surface-dark flex items-center justify-center text-primary shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">business_center</span>
+</div>
+<div>
+<p class="text-primary dark:text-white text-sm font-bold leading-tight mb-1">비즈니스 격식</p>
+<p class="text-text-muted dark:text-gray-400 text-xs leading-snug">전문적이고 세련됨</p>
+</div>
+</button>
+<button class="relative flex flex-col gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark cursor-pointer transition-all duration-200 hover:border-primary/50 hover:shadow-md text-left group">
+<div class="absolute top-3 right-3 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="size-4 rounded-full border border-gray-300"></div>
+</div>
+<div class="size-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+</div>
+<div>
+<p class="text-text-main dark:text-gray-200 text-sm font-bold leading-tight mb-1">친근한 대화</p>
+<p class="text-text-muted dark:text-gray-400 text-xs leading-snug">따뜻하고 편안함</p>
+</div>
+</button>
+<button class="relative flex flex-col gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark cursor-pointer transition-all duration-200 hover:border-primary/50 hover:shadow-md text-left group">
+<div class="absolute top-3 right-3 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="size-4 rounded-full border border-gray-300"></div>
+</div>
+<div class="size-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<div>
+<p class="text-text-main dark:text-gray-200 text-sm font-bold leading-tight mb-1">SNS 캐주얼</p>
+<p class="text-text-muted dark:text-gray-400 text-xs leading-snug">짧고 매력적임</p>
+</div>
+</button>
+<button class="relative flex flex-col gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark cursor-pointer transition-all duration-200 hover:border-primary/50 hover:shadow-md text-left group">
+<div class="absolute top-3 right-3 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="size-4 rounded-full border border-gray-300"></div>
+</div>
+<div class="size-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">diversity_1</span>
+</div>
+<div>
+<p class="text-text-main dark:text-gray-200 text-sm font-bold leading-tight mb-1">정중한 존댓말</p>
+<p class="text-text-muted dark:text-gray-400 text-xs leading-snug">존중과 예의</p>
+</div>
+</button>
+<button class="relative flex flex-col gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark cursor-pointer transition-all duration-200 hover:border-primary/50 hover:shadow-md text-left group">
+<div class="absolute top-3 right-3 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="size-4 rounded-full border border-gray-300"></div>
+</div>
+<div class="size-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">summarize</span>
+</div>
+<div>
+<p class="text-text-main dark:text-gray-200 text-sm font-bold leading-tight mb-1">요약 보고</p>
+<p class="text-text-muted dark:text-gray-400 text-xs leading-snug">직설적이고 사실 기반</p>
+</div>
+</button>
+</div>
+</div>
+<div class="flex justify-center pt-2 pb-4">
+<button class="relative overflow-hidden group w-full max-w-sm rounded-xl h-14 bg-primary text-white shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-0.5 transition-all duration-300">
+<div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
+<div class="relative flex items-center justify-center gap-2">
+<span class="text-lg font-bold tracking-wide">메시지 변환하기</span>
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+</button>
+</div>
+<div class="relative rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-[#202327] p-1 transition-all">
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none rounded-xl" style="background-image: radial-gradient(circle at 50% 0%, rgba(45, 71, 78, 0.03) 0%, transparent 70%);"></div>
+<div class="relative flex flex-col p-5 sm:p-7 min-h-[200px]">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-primary dark:text-gray-300">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="text-sm font-bold uppercase tracking-wider">변환된 메시지</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-600 text-text-main dark:text-gray-300 text-xs font-bold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+                            복사하기
+                        </button>
+</div>
+<div class="flex-1 text-text-main dark:text-gray-200 text-lg leading-relaxed font-normal opacity-90 select-text">
+<p>팀원 여러분,</p>
+<p class="mt-4">오늘 오후 5시까지 보고서를 제출해 주시기를 부탁드립니다. 다가오는 검토를 위해 시간을 지켜주시는 것이 매우 중요하며, 기한 준수에 협조해 주시면 감사하겠습니다.</p>
+<p class="mt-4">감사합니다,</p>
+</div>
+</div>
+</div>
+<div class="text-center pb-8">
+<p class="text-xs text-text-muted dark:text-gray-500">AI가 생성한 내용은 부정확할 수 있습니다. 전송 전 확인해주세요.</p>
+</div>
+</div>
+</main>
+
+</body></html>
