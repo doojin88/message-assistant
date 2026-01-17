@@ -4,8 +4,9 @@
 
 - always use client component for all components. (use `use client` directive)
 - always use promise for page.tsx params props.
-- use valid picsum.photos stock image for placeholder image
+- use valid picsum.photos stock image for placeholder image.
 - route feature hooks' HTTP requests through `@/lib/remote/api-client`.
+- '/prompts/' 폴더 내 문서는 참고하지 않는다. 오직 직접 지정하는 경우만 참조한다. 
 
 ## Library
 
