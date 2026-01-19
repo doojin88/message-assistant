@@ -14,7 +14,7 @@ export function Header() {
                 <div className="size-8 flex items-center justify-center bg-primary text-white rounded-lg">
                     <span className="material-symbols-outlined text-xl">auto_fix_high</span>
                 </div>
-                <h2 className="text-lg font-bold leading-tight tracking-tight">변환 어시스턴트</h2>
+                <h2 className="text-lg font-bold leading-tight tracking-tight">메시지 어시스턴트</h2>
             </Link>
             <div className="flex items-center gap-8">
                 <nav className="hidden md:flex items-center gap-6">

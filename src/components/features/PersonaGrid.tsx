@@ -100,9 +100,17 @@ export function PersonaGrid() {
                     const displayDescription = getDisplayDescription(persona.name, persona.description);
 
                     return (
-                        <button
+                        <div
                             key={persona.id}
+                            role="button"
+                            tabIndex={0}
                             onClick={() => setSelectedPersonaId(persona.id)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    setSelectedPersonaId(persona.id);
+                                }
+                            }}
                             className={cn(
                                 "relative flex flex-col gap-3 p-4 rounded-xl cursor-pointer transition-all duration-200 hover:shadow-md text-left group",
                                 isSelected
@@ -173,28 +181,9 @@ export function PersonaGrid() {
                                     {displayDescription}
                                 </p>
                             </div>
-                        </button>
+                        </div>
                     );
                 })}
-
-                {/* Add New Persona Card */}
-                <button
-                    onClick={() => {
-                        setEditingPersona(undefined);
-                        setDialogMode("create");
-                        setIsDialogOpen(true);
-                    }}
-                    className="relative flex flex-col gap-3 p-4 rounded-xl border border-dashed border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark cursor-pointer transition-all duration-200 hover:border-primary/50 hover:shadow-md text-left group items-center justify-center min-h-[140px]"
-                >
-                    <div className="size-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300">
-                        <span className="material-symbols-outlined">add</span>
-                    </div>
-                    <div className="text-center">
-                        <p className="text-text-main dark:text-gray-200 text-sm font-bold leading-tight">
-                            새 페르소나
-                        </p>
-                    </div>
-                </button>
             </div>
 
             <PersonaDialog
