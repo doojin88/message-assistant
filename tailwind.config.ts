@@ -21,7 +21,8 @@ const config: Config = {
                     foreground: 'hsl(var(--popover-foreground))'
                 },
                 primary: {
-                    DEFAULT: 'hsl(var(--primary))',
+                    DEFAULT: '#2d474e',
+                    hover: '#3f636d',
                     foreground: 'hsl(var(--primary-foreground))'
                 },
                 secondary: {
@@ -49,12 +50,31 @@ const config: Config = {
                     '3': 'hsl(var(--chart-3))',
                     '4': 'hsl(var(--chart-4))',
                     '5': 'hsl(var(--chart-5))'
-                }
+                },
+                'background-light': '#fafaf9',
+                'background-dark': '#17191c',
+                'surface-light': '#ffffff',
+                'surface-dark': '#23262a',
+                'border-light': '#e5e7eb',
+                'border-dark': '#374151',
+                'text-main': '#131515',
+                'text-muted': '#6f797b'
+            },
+            fontFamily: {
+                display: ['var(--font-noto-sans-kr)', 'var(--font-manrope)', 'sans-serif']
             },
             borderRadius: {
                 lg: 'var(--radius)',
                 md: 'calc(var(--radius) - 2px)',
-                sm: 'calc(var(--radius) - 4px)'
+                sm: 'calc(var(--radius) - 4px)',
+                DEFAULT: '0.25rem',
+                xl: '0.75rem',
+                '2xl': '1rem',
+                full: '9999px'
+            },
+            boxShadow: {
+                'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                'glow': '0 0 15px rgba(45, 71, 78, 0.15)'
             }
         }
     },

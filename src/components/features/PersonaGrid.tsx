@@ -1,24 +1,39 @@
 "use client";
 
 import { usePersonaStore } from "@/hooks/usePersonaStore";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Check, Star, User, Briefcase, Smile, MessageCircle, FileText, Plus, Pencil, Trash2, MoreHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PersonaDialog } from "./PersonaDialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { Persona } from "@/hooks/usePersonaStore";
 
-// Helper to map icons to default personas (simple static mapping based on ID or name)
-const getIcon = (name: string) => {
-    if (name.includes("Business")) return <Briefcase className="h-5 w-5" />;
-    if (name.includes("Friendly")) return <Smile className="h-5 w-5" />;
-    if (name.includes("SNS")) return <MessageCircle className="h-5 w-5" />;
-    if (name.includes("Polite")) return <User className="h-5 w-5" />;
-    if (name.includes("Report")) return <FileText className="h-5 w-5" />;
-    return <Star className="h-5 w-5" />;
+const getIconName = (name: string): string => {
+    if (name.includes("Business")) return "business_center";
+    if (name.includes("Friendly")) return "sentiment_satisfied";
+    if (name.includes("SNS")) return "forum";
+    if (name.includes("Polite")) return "diversity_1";
+    if (name.includes("Report") || name.includes("Concise")) return "summarize";
+    return "style";
+};
+
+const getDisplayName = (name: string): string => {
+    if (name.includes("Business")) return "비즈니스 격식";
+    if (name.includes("Friendly")) return "친근한 대화";
+    if (name.includes("SNS")) return "SNS 캐주얼";
+    if (name.includes("Polite")) return "정중한 존댓말";
+    if (name.includes("Report") || name.includes("Concise")) return "요약 보고";
+    return name;
+};
+
+const getDisplayDescription = (name: string, description: string): string => {
+    if (name.includes("Business")) return "전문적이고 세련됨";
+    if (name.includes("Friendly")) return "따뜻하고 편안함";
+    if (name.includes("SNS")) return "짧고 매력적임";
+    if (name.includes("Polite")) return "존중과 예의";
+    if (name.includes("Report") || name.includes("Concise")) return "직설적이고 사실 기반";
+    return description;
 };
 
 export function PersonaGrid() {
@@ -77,72 +92,109 @@ export function PersonaGrid() {
 
     return (
         <>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                 {personas.map((persona) => {
                     const isSelected = selectedPersonaId === persona.id;
+                    const iconName = getIconName(persona.name);
+                    const displayName = getDisplayName(persona.name);
+                    const displayDescription = getDisplayDescription(persona.name, persona.description);
+
                     return (
-                        <Card
+                        <button
                             key={persona.id}
-                            className={cn(
-                                "group relative cursor-pointer transition-all hover:border-primary/50",
-                                isSelected
-                                    ? "border-primary bg-accent/20 ring-1 ring-primary"
-                                    : "border-border bg-card"
-                            )}
                             onClick={() => setSelectedPersonaId(persona.id)}
+                            className={cn(
+                                "relative flex flex-col gap-3 p-4 rounded-xl cursor-pointer transition-all duration-200 hover:shadow-md text-left group",
+                                isSelected
+                                    ? "border-2 border-primary bg-primary/5 dark:bg-primary/20"
+                                    : "border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hover:border-primary/50"
+                            )}
                         >
-                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-base font-medium">
-                                    <div className="flex items-center gap-2">
-                                        {getIcon(persona.name)}
-                                        {persona.name}
-                                    </div>
-                                </CardTitle>
-                                {/* Actions for Custom Personas */}
-                                {!persona.isDefault && (
-                                    <div className="absolute right-2 top-2 opacity-0 transition-opacity group-hover:opacity-100">
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
-                                                    <MoreHorizontal className="h-4 w-4" />
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end">
-                                                <DropdownMenuItem onClick={(e) => openEdit(e, persona)}>
-                                                    <Pencil className="mr-2 h-4 w-4" /> Edit
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem onClick={(e) => handleDelete(e, persona.id)} className="text-destructive focus:text-destructive">
-                                                    <Trash2 className="mr-2 h-4 w-4" /> Delete
-                                                </DropdownMenuItem>
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    </div>
+                            {isSelected ? (
+                                <div className="absolute top-3 right-3 text-primary opacity-100">
+                                    <span className="material-symbols-outlined icon-filled text-xl">check_circle</span>
+                                </div>
+                            ) : (
+                                <div className="absolute top-3 right-3 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div className="size-4 rounded-full border border-gray-300"></div>
+                                </div>
+                            )}
+                            {!persona.isDefault && (
+                                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                className="h-6 w-6 text-muted-foreground hover:text-foreground"
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                <span className="material-symbols-outlined text-sm">more_vert</span>
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+                                            <DropdownMenuItem onClick={(e) => openEdit(e, persona)}>
+                                                <span className="material-symbols-outlined mr-2 text-sm">edit</span>
+                                                수정
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem
+                                                onClick={(e) => handleDelete(e, persona.id)}
+                                                className="text-destructive focus:text-destructive"
+                                            >
+                                                <span className="material-symbols-outlined mr-2 text-sm">delete</span>
+                                                삭제
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </div>
+                            )}
+                            <div
+                                className={cn(
+                                    "size-10 rounded-lg flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform",
+                                    isSelected
+                                        ? "bg-white dark:bg-surface-dark text-primary"
+                                        : "bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 group-hover:text-primary transition-colors"
                                 )}
-                                {isSelected && persona.isDefault && <Check className="h-4 w-4 text-primary" />}
-                            </CardHeader>
-                            <CardContent>
-                                <p className="text-xs text-muted-foreground">
-                                    {persona.description}
+                            >
+                                <span className="material-symbols-outlined">{iconName}</span>
+                            </div>
+                            <div>
+                                <p
+                                    className={cn(
+                                        "text-sm font-bold leading-tight mb-1",
+                                        isSelected
+                                            ? "text-primary dark:text-white"
+                                            : "text-text-main dark:text-gray-200"
+                                    )}
+                                >
+                                    {displayName}
                                 </p>
-                            </CardContent>
-                        </Card>
+                                <p className="text-text-muted dark:text-gray-400 text-xs leading-snug">
+                                    {displayDescription}
+                                </p>
+                            </div>
+                        </button>
                     );
                 })}
 
                 {/* Add New Persona Card */}
-                <Card
-                    className="flex cursor-pointer flex-col items-center justify-center border-dashed border-muted-foreground/30 bg-muted/10 hover:border-primary/50 hover:bg-muted/20"
+                <button
                     onClick={() => {
                         setEditingPersona(undefined);
                         setDialogMode("create");
                         setIsDialogOpen(true);
                     }}
+                    className="relative flex flex-col gap-3 p-4 rounded-xl border border-dashed border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark cursor-pointer transition-all duration-200 hover:border-primary/50 hover:shadow-md text-left group items-center justify-center min-h-[140px]"
                 >
-                    <div className="flex flex-col items-center gap-2 py-6 text-muted-foreground">
-                        <Plus className="h-8 w-8" />
-                        <span className="font-medium">Create New Persona</span>
+                    <div className="size-10 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-300">
+                        <span className="material-symbols-outlined">add</span>
                     </div>
-                </Card>
+                    <div className="text-center">
+                        <p className="text-text-main dark:text-gray-200 text-sm font-bold leading-tight">
+                            새 페르소나
+                        </p>
+                    </div>
+                </button>
             </div>
 
             <PersonaDialog
