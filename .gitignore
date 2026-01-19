@@ -17,3 +17,6 @@
 # END Ruler Generated Files
 
 /node_modules
+/.env.*
+!.env.example
+/.next
