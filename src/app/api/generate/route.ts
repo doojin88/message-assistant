@@ -20,8 +20,9 @@ export async function POST(req: Request) {
             );
         }
 
+        const modelName = process.env.GEMINI_MODEL || "gemini-1.5-flash";
         const genAI = new GoogleGenerativeAI(apiKey);
-        const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+        const model = genAI.getGenerativeModel({ model: modelName });
 
         const systemInstruction = `You are a helpful message transformation assistant.
 Your goal is to rewrite the user's input message according to the specific persona or style requested.
